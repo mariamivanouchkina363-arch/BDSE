@@ -25,7 +25,7 @@ Datasets, generated splits, training logs, and saved checkpoints are intentional
 │   ├── probe_*.py          # Boundary gating and active-ReLU probes
 │   ├── analyze*.py         # Run aggregation and statistical analysis
 │   └── make_icml_*.py      # Summary table and publication figure scripts
-├── third_party/boom/       # Vendored Apache-2.0 BOOM split & backbone modules (Graphormer-3D, ModernBERT)
+├── third_party/mode/       # Split & cross-backbone modules (Graphormer-3D, ModernBERT)
 └── tests/                  # CPU unit tests for readouts, additivity, QM40 cleaning, and evaluators
 ```
 
@@ -158,7 +158,3 @@ Run a fast end-to-end CPU smoke check (unit tests + small subset D-MPNN/baseline
 ```bash
 bash scripts/smoke_test.sh
 ```
-
-## Third-Party Code
-
-`third_party/boom/` contains unmodified files from [FLASK-LLNL/BOOM](https://github.com/FLASK-LLNL/BOOM) (commit `2bb1d835e62cd2c6a0d1d0321e2f283f7d802ea3`) under the Apache-2.0 license (see [third_party/boom/LICENSE](third_party/boom/LICENSE)).

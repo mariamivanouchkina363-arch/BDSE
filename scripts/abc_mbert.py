@@ -10,7 +10,7 @@ are copied from gate4_mbert.py without change.
 Readouts: mean = BOOM (masked mean over tokens -> ModernBertPredictionHead -> dropout -> linear); sum = masked sum over
 the same tokens -> the same head; sumbnlin = masked sum -> BatchNorm1d -> the same final linear layer (head bypassed).
 Everything else follows BOOM experiments/ModernBERT (model.py, tokenizer.py and vocab_smi.txt imported unchanged from
-third_party/boom): regex SMILES tokenizer, padding to 256 tokens; ModernBertConfig with 8 layers, 12 heads of 64,
+third_party/mode): regex SMILES tokenizer, padding to 256 tokens; ModernBertConfig with 8 layers, 12 heads of 64,
 intermediate 1152, vocabulary 1123; labels standardised with the training mean and standard deviation; HF Trainer with
 10 epochs, batch 32, lr 1e-5, warmup ratio 0.1, cosine schedule down to 1e-6, gradient clipping 1, no evaluation during
 training; the final model is used.
@@ -31,7 +31,7 @@ import pandas as pd
 import torch
 
 ROOT = osp.dirname(osp.dirname(osp.abspath(__file__)))
-BOOM = osp.join(ROOT, "third_party", "boom", "ModernBERT")
+BOOM = osp.join(ROOT, "third_party", "mode", "ModernBERT")
 
 
 def load(name):

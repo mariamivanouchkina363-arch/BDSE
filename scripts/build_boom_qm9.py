@@ -1,7 +1,7 @@
 """Rebuild BOOM's QM9 splits with BOOM's own code (PREREGISTRATION_gate.md, gate 1) and write them as
 data/splits/qm9_<prop>@boom.csv (columns smiles,y,split).
 
-BOOM's script is vendored unchanged in third_party/boom/prepare_splits_qm9.py (Apache-2.0, commit 2bb1d835e62c).
+BOOM's script is vendored unchanged in third_party/mode/prepare_splits_qm9.py (Apache-2.0, commit 2bb1d835e62c).
 Its only missing import, the downloader, is replaced by a check of the official archive (figshare file 3195389,
 md5 ad1ebd51ee7f5b3a6e32e974e5d54012). The ood/train/iid columns are kept as they are; val is 10% of BOOM's
 train, drawn with the same fixed seed as every other task (addood.data._carve_val).
@@ -26,7 +26,7 @@ ROOT = osp.dirname(osp.dirname(osp.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from addood.data import SPLITS, _carve_val  # noqa: E402
 
-BOOM_FILE = osp.join(ROOT, "third_party", "boom", "prepare_splits_qm9.py")
+BOOM_FILE = osp.join(ROOT, "third_party", "mode", "prepare_splits_qm9.py")
 ARCHIVE_MD5 = "ad1ebd51ee7f5b3a6e32e974e5d54012"
 PROPS = {"mu": "qm9_mu", "alpha": "qm9_alpha", "homo": "qm9_homo", "lumo": "qm9_lumo", "gap": "qm9_gap",
          "r2": "qm9_r2", "zpve": "qm9_zpve", "cv": "qm9_Cv"}  # our task suffix -> BOOM column

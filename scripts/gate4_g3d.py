@@ -4,7 +4,7 @@
 
 Readouts: mean / sum = BOOM's global mean / add pooling followed by BOOM's decoder MLP([d, d, 1], SiLU);
 sumbnlin = add pooling -> BatchNorm1d(d) -> Linear(d, 1). Everything else follows BOOM (experiments/graphormer3d,
-LitGraphormer_3d and GraphormerDataset_3d; the model classes are imported unchanged from third_party/boom):
+LitGraphormer_3d and GraphormerDataset_3d; the model classes are imported unchanged from third_party/mode):
   * fully connected graph with the interatomic distance as the only edge feature. BOOM builds it with
     radius_graph(pos, r=1e6), whose default max_num_neighbors=32 keeps every pair for QM9 (at most 29 atoms), so the
     pairs are enumerated directly here;
@@ -51,7 +51,7 @@ def boom_modules():
         stub = types.ModuleType("lightning")
         stub.LightningModule = nn.Module
         sys.modules["lightning"] = stub
-    spec = importlib.util.spec_from_file_location("boom_graphormer3d", osp.join(ROOT, "third_party", "boom", "graphormer3d", "modules.py"))
+    spec = importlib.util.spec_from_file_location("boom_graphormer3d", osp.join(ROOT, "third_party", "mode", "graphormer3d", "modules.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
