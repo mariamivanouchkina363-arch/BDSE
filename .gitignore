@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data, splits, and caches
+data/
+export/
+*.pkl
+*.npz
+*.parquet
+*.sdf
+*.xyz
+
+# Training outputs, checkpoints, and results
+runs/
+runs_*/
+results/
+results_*/
+smoke_runs/
+smoke_results/
+reruns/
+ext/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Logs, locks, and archives
+logs/
+logs_*/
+*.log
+.locks*/
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.bz2
+*.zip
+core
+core.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
